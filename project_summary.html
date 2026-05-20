@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص مشروع التخرج</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #0ea5e9;
+    --gold: #f59e0b;
+    --light: #f0f7ff;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --card-shadow: 0 8px 32px rgba(14,165,233,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #e8f4fd 0%, #f0f9ff 50%, #e0f2fe 100%);
+    min-height: 100vh;
+    padding: 30px 16px;
+    color: var(--text);
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, #1e5799 60%, #0ea5e9 100%);
+    border-radius: 24px;
+    padding: 40px 36px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(26,58,92,0.25);
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #bae6fd;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .header-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .header-subtitle {
+    font-size: 14px;
+    color: #bae6fd;
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .header-en {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 14px;
+    line-height: 1.8;
+  }
+  .vision-badge {
+    position: absolute;
+    top: 24px;
+    left: 30px;
+    background: var(--gold);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 12px;
+  }
+
+  /* Section */
+  .section {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 18px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(14,165,233,0.10);
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.10s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.20s; }
+  .section:nth-child(6) { animation-delay: 0.25s; }
+
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .icon-blue   { background: #e0f2fe; }
+  .icon-green  { background: #d1fae5; }
+  .icon-purple { background: #ede9fe; }
+  .icon-gold   { background: #fef3c7; }
+  .icon-red    { background: #fee2e2; }
+  .icon-teal   { background: #ccfbf1; }
+
+  /* Abstract box */
+  .abstract-box {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border-right: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tag-blue   { background: #e0f2fe; color: #0369a1; }
+  .tag-green  { background: #d1fae5; color: #047857; }
+  .tag-purple { background: #ede9fe; color: #6d28d9; }
+  .tag-gold   { background: #fef3c7; color: #92400e; }
+
+  /* Feature grid */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .feature-card {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .feature-card .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .feature-card p { font-size: 13px; line-height: 1.8; color: var(--text); }
+
+  /* Users */
+  .users-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .user-card {
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+  }
+  .user-card.teacher { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+  .user-card.student { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+  .user-card .emoji { font-size: 28px; display: block; margin-bottom: 8px; }
+  .user-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .user-card ul { list-style: none; padding: 0; }
+  .user-card ul li { font-size: 12px; color: var(--muted); padding: 2px 0; }
+
+  /* Pipeline */
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: center;
+  }
+  .pipe-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0369a1;
+    margin: 4px 0;
+  }
+  .pipe-arrow {
+    color: #94a3b8;
+    font-size: 16px;
+    margin: 0 4px;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid #bae6fd;
+  }
+  .stat-card .num {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary);
+    font-family: 'Tajawal', sans-serif;
+  }
+  .stat-card .label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Link card */
+  .link-card {
+    background: linear-gradient(135deg, #1a3a5c, #1e5799);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .link-card .link-text { color: #bae6fd; font-size: 13px; font-weight: 600; }
+  .link-card a {
+    color: #fff;
+    font-size: 12px;
+    word-break: break-all;
+    text-decoration: none;
+    background: rgba(255,255,255,0.12);
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: background 0.2s;
+    display: block;
+    margin-top: 6px;
+  }
+  .link-card a:hover { background: rgba(255,255,255,0.22); }
+  .credentials {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .cred {
+    background: rgba(255,255,255,0.10);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    color: #e0f2fe;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .cred span { color: #fbbf24; font-weight: 700; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 24px;
+    padding: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer strong { color: var(--primary); }
+
+  @media (max-width: 600px) {
+    .header { padding: 28px 20px 24px; }
+    .header-title { font-size: 20px; }
+    .feature-grid, .users-row, .stats-row { grid-template-columns: 1fr; }
+    .section { padding: 20px 16px; }
+    .vision-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="vision-badge">🇸🇦 رؤية 2030</div>
+    <div class="badge">مشروع تخرج · 2025</div>
+    <div class="header-title">منصة ذكية للتنبؤ بالأداء الأكاديمي<br>والتدخل المبكر</div>
+    <div class="header-subtitle">Predictive Intelligence Platform for Academic Performance & Early Intervention</div>
+    <div class="header-en">
+      Smart Academic Advising System — نظام الإرشاد الأكاديمي الذكي
+    </div>
+  </div>
+
+  <!-- Abstract -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-blue">📋</div>
+      ملخص المشروع
+    </div>
+    <div class="abstract-box">
+      منصة ويب ذكية تعتمد على تقنيات <strong>التعلم الآلي</strong> لتحليل الأداء الأكاديمي للطلاب والتنبؤ المبكر بخطر التعثر الدراسي. يُصنّف النظام الطلاب إلى فئتين: <strong>«متوقع نجاحه»</strong> أو <strong>«معرض لخطر التعثر»</strong> — مع تقديم توصيات دراسية مخصصة وخطط لتحسين الأداء، بما يتماشى مع <strong>رؤية المملكة 2030</strong>.
+    </div>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-purple">⚙️</div>
+      التقنيات المستخدمة
+    </div>
+    <div class="tags">
+      <span class="tag tag-blue">🐍 Python</span>
+      <span class="tag tag-purple">🤖 Machine Learning</span>
+      <span class="tag tag-blue">📊 Logistic Regression</span>
+      <span class="tag tag-green">🌐 Streamlit</span>
+      <span class="tag tag-gold">📈 Plotly</span>
+      <span class="tag tag-blue">🐼 Pandas</span>
+      <span class="tag tag-purple">🔬 Scikit-learn</span>
+      <span class="tag tag-green">📂 Excel / CSV</span>
+      <span class="tag tag-gold">💻 VS Code</span>
+      <span class="tag tag-blue">🗂️ GitHub</span>
+    </div>
+  </div>
+
+  <!-- Key Features -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-green">✨</div>
+      أبرز مميزات المنصة
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="dot"></div>
+        <p>تحليل درجات الطلاب ونسب الحضور وإنتاج مؤشرات أكاديمية واضحة</p>
+      </div>
+      <div class="feature-card">
+        <div class="dot"></div>
+        <p>نموذج تعلم آلي للتنبؤ باحتمالية النجاح أو التعثر لكل طالب</p>
+      </div>
+      <div class="feature-card">
+        <div class="dot"></div>
+        <p>لوحة تحكم تفاعلية بالرسوم البيانية لعرض نتائج الفصل الدراسي</p>
+      </div>
+      <div class="feature-card">
+        <div class="dot"></div>
+        <p>توصيات دراسية مخصصة وخطة تحسين أداء لكل طالب</p>
+      </div>
+      <div class="feature-card">
+        <div class="dot"></div>
+        <p>نظام صلاحيات متكامل: واجهة للمعلم وأخرى للطالب</p>
+      </div>
+      <div class="feature-card">
+        <div class="dot"></div>
+        <p>رفع بيانات الطلاب بصيغة Excel / CSV دون برامج إضافية</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-gold">👥</div>
+      المستخدمون المستهدفون
+    </div>
+    <div class="users-row">
+      <div class="user-card teacher">
+        <span class="emoji">👩‍🏫</span>
+        <h4>المعلم / المدرب</h4>
+        <ul>
+          <li>رفع بيانات الطلاب</li>
+          <li>تحليل الأداء العام</li>
+          <li>لوحة تحكم ديناميكية</li>
+          <li>متابعة حالات التعثر</li>
+        </ul>
+      </div>
+      <div class="user-card student">
+        <span class="emoji">👩‍🎓</span>
+        <h4>الطالب</h4>
+        <ul>
+          <li>متابعة أدائه الأكاديمي</li>
+          <li>مشاهدة التوقعات المستقبلية</li>
+          <li>الاطلاع على التوصيات</li>
+          <li>خطة الدراسة المقترحة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Methodology Pipeline -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-teal">🔄</div>
+      مراحل تطوير النظام
+    </div>
+    <div class="pipeline">
+      <div class="pipe-step">①&nbsp; تحليل المشكلة</div>
+      <div class="pipe-arrow">←</div>
+      <div class="pipe-step">②&nbsp; تصميم النظام</div>
+      <div class="pipe-arrow">←</div>
+      <div class="pipe-step">③&nbsp; جمع البيانات</div>
+      <div class="pipe-arrow">←</div>
+      <div class="pipe-step">④&nbsp; تحليل البيانات</div>
+      <div class="pipe-arrow">←</div>
+      <div class="pipe-step">⑤&nbsp; بناء النموذج</div>
+      <div class="pipe-arrow">←</div>
+      <div class="pipe-step">⑥&nbsp; توليد التوصيات</div>
+      <div class="pipe-arrow">←</div>
+      <div class="pipe-step">⑦&nbsp; تطوير الواجهة</div>
+      <div class="pipe-arrow">←</div>
+      <div class="pipe-step">⑧&nbsp; الاختبار والتقييم</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-red">📊</div>
+      أرقام المشروع
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="num">8</div>
+        <div class="label">مراحل تطوير</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">2</div>
+        <div class="label">نوع مستخدم (معلم / طالب)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">20+</div>
+        <div class="label">طالب في النظام التجريبي</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Link -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-blue">🔗</div>
+      رابط المنصة التجريبية
+    </div>
+    <div class="link-card">
+      <div>
+        <div class="link-text">🌐 جرّبي المنصة مباشرة</div>
+        <a href="https://student-performance-tracking-system-b2njmtz597ubdpsb2cdpuj.streamlit.app" target="_blank">
+          student-performance-tracking-system.streamlit.app
+        </a>
+        <div class="credentials">
+          <div class="cred">👩‍🏫 معلم: <span>admin</span> / كلمة المرور: <span>123</span></div>
+          <div class="cred">👩‍🎓 طالب: <span>101–120</span> / كلمة المرور: <span>std</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note -->
+  <div class="section" style="background: #fffbeb; border: 1px solid #fde68a;">
+    <div class="section-title" style="color: #92400e;">
+      <div class="icon icon-gold">💡</div>
+      ملاحظة تطويرية
+    </div>
+    <p style="font-size: 13.5px; line-height: 2; color: #78350f;">
+      تعتمد المنصة حالياً على تحليل الأداء على مستوى المقرر بشكل عام. <strong>نعمل مستقبلاً</strong> على تطوير النظام ليقدم تحليلاً أدق يحدد نوع التعثر لكل عنصر تقييم بشكل منفصل (الميدتيرم، النهائي، الحضور، المشاركة).
+    </p>
+  </div>
+
+  <div class="footer">
+    مشروع تخرج · تخصص تقنية المعلومات · <strong>رؤية المملكة العربية السعودية 2030</strong>
+  </div>
+
+</div>
+</body>
+</html>
